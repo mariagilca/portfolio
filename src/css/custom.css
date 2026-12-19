@@ -1,806 +1,372 @@
-/**
- * Maria Gilca: design system
- *
- * Direction: a reference work, not a SaaS landing page. The site's subject is
- * documentation systems and information architecture, so the type system encodes
- * three voices and never mixes them up:
- *
- *   sans   the interface voice: headings, nav, buttons, labels
- *   serif  the writer's voice: every piece of running prose
- *   mono   the docs-as-code voice: metadata, eyebrows, dates, labels
- *
- * Zero web fonts by design. A site that sells documentation performance should
- * not spend 200kB on typefaces; the platform stacks render natively (SF Pro /
- * New York on Apple, Segoe / Georgia on Windows) at no cost to LCP.
- */
-
-/* ==========================================================================
-   1. Tokens
-   ========================================================================== */
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/source-serif-4/standard.css';
+@import '@fontsource-variable/source-serif-4/standard-italic.css';
 
 :root {
-  /* --- type stacks --- */
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Display',
-    'Segoe UI', Inter, Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-serif: ui-serif, 'New York', 'Iowan Old Style', 'Palatino Linotype',
-    Georgia, 'Times New Roman', serif;
-  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, 'Cascadia Mono',
-    Consolas, 'Liberation Mono', monospace;
+  --paper: #fcfaf5;
+  --rail: #f7f5ee;
+  --ink: #23221e;
+  --muted: #625f58;
+  --line: #d7d4ca;
+  --accent: #bd341f;
+  --font-serif: 'Source Serif 4 Variable', Georgia, serif;
+  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
+  --rail-width: clamp(228px, 19.2vw, 296px);
+  --page-top: clamp(40px, 4vw, 70px);
+  --page-width: min(81%, 920px);
 
-  /* --- type scale --- */
-  --fs-display: clamp(2.55rem, 6.1vw, 4.75rem);
-  --fs-h1: clamp(2.05rem, 4.2vw, 3rem);
-  --fs-h2: clamp(1.6rem, 2.9vw, 2.25rem);
-  --fs-h3: clamp(1.15rem, 1.7vw, 1.4rem);
-  --fs-lead: clamp(1.1rem, 1.85vw, 1.45rem);
-  --fs-body: 1.0625rem;
-  --fs-sm: 0.9375rem;
-  --fs-meta: 0.75rem;
-
-  --lh-tight: 1.06;
-  --lh-snug: 1.25;
-  --lh-body: 1.72;
-
-  --tr-display: -0.033em;
-  --tr-heading: -0.019em;
-  --tr-meta: 0.085em;
-
-  /* --- spacing --- */
-  --space-2xs: 0.25rem;
-  --space-xs: 0.5rem;
-  --space-sm: 0.75rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2rem;
-  --space-2xl: 3rem;
-  --space-3xl: 4rem;
-  --space-4xl: 6rem;
-  --section-y: clamp(3.75rem, 8.5vw, 7rem);
-
-  /* --- measure --- */
-  --w-content: 68rem;
-  --w-narrow: 46rem;
-  --w-prose: 66ch;
-  --gutter: clamp(1.25rem, 5vw, 2.5rem);
-
-  /* --- shape --- */
-  --r-xs: 4px;
-  --r-sm: 8px;
-  --r-md: 12px;
-  --r-lg: 18px;
-  --r-pill: 999px;
-
-  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-/* --- light (default) --- */
-:root,
-html[data-theme='light'] {
-  --paper: #f9f9fb;
-  --paper-raised: #ffffff;
-  --paper-sunken: #f2f2f6;
-  --ink: #141320;
-  --ink-2: #4a4860;
-  --ink-3: #6e6c85;
-  --rule: #e4e3eb;
-  --rule-strong: #cfcdda;
-  --accent: #4b35c7;
-  --accent-hover: #3a28a6;
-  --accent-wash: rgba(75, 53, 199, 0.065);
-  --accent-wash-strong: rgba(75, 53, 199, 0.12);
-
-  --shadow-sm: 0 1px 2px rgba(20, 19, 32, 0.05);
-  --shadow-md: 0 1px 3px rgba(20, 19, 32, 0.05),
-    0 10px 28px -16px rgba(20, 19, 32, 0.18);
-  --shadow-lg: 0 1px 3px rgba(20, 19, 32, 0.06),
-    0 22px 48px -22px rgba(20, 19, 32, 0.24);
-
-  --nav-bg: rgba(249, 249, 251, 0.82);
-  color-scheme: light;
-}
-
-/* --- dark: a designed palette, not an inversion --- */
-html[data-theme='dark'] {
-  --paper: #0e0d14;
-  --paper-raised: #17161f;
-  --paper-sunken: #0a0910;
-  --ink: #f2f1f7;
-  --ink-2: #b3b1c4;
-  --ink-3: #8f8da6;
-  --rule: #262430;
-  --rule-strong: #383544;
-  --accent: #a79bff;
-  --accent-hover: #c3bbff;
-  --accent-wash: rgba(167, 155, 255, 0.09);
-  --accent-wash-strong: rgba(167, 155, 255, 0.16);
-
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 1px 3px rgba(0, 0, 0, 0.45),
-    0 10px 28px -16px rgba(0, 0, 0, 0.7);
-  --shadow-lg: 0 1px 3px rgba(0, 0, 0, 0.5),
-    0 22px 48px -22px rgba(0, 0, 0, 0.8);
-
-  --nav-bg: rgba(14, 13, 20, 0.82);
-  color-scheme: dark;
-}
-
-/* ==========================================================================
-   2. Infima bridge: map Docusaurus's variables onto the tokens above
-   ========================================================================== */
-
-:root {
   --ifm-color-primary: var(--accent);
-  --ifm-color-primary-dark: #4430b3;
-  --ifm-color-primary-darker: #402da9;
-  --ifm-color-primary-darkest: #35258b;
-  --ifm-color-primary-light: #5c48cd;
-  --ifm-color-primary-lighter: #6552d0;
-  --ifm-color-primary-lightest: #8071da;
-
+  --ifm-color-primary-dark: #a52918;
+  --ifm-color-primary-darker: #872416;
+  --ifm-color-primary-darkest: #742015;
+  --ifm-color-primary-light: #d34930;
+  --ifm-color-primary-lighter: #dc553d;
+  --ifm-color-primary-lightest: #e87864;
   --ifm-background-color: var(--paper);
-  --ifm-background-surface-color: var(--paper-raised);
-  --ifm-font-family-base: var(--font-sans);
-  --ifm-font-family-monospace: var(--font-mono);
+  --ifm-background-surface-color: var(--paper);
   --ifm-font-color-base: var(--ink);
-  --ifm-heading-color: var(--ink);
-  --ifm-heading-font-weight: 600;
-  --ifm-font-size-base: var(--fs-body);
-  --ifm-line-height-base: var(--lh-body);
-
+  --ifm-font-family-base: var(--font-serif);
+  --ifm-heading-font-family: var(--font-serif);
+  --ifm-heading-font-weight: 580;
+  --ifm-heading-line-height: 1.15;
+  --ifm-code-font-size: 85%;
+  --ifm-line-height-base: 1.62;
   --ifm-link-color: var(--accent);
-  --ifm-link-hover-color: var(--accent-hover);
-  --ifm-link-decoration: none;
-
-  --ifm-global-radius: var(--r-sm);
-  --ifm-hr-border-color: var(--rule);
-  --ifm-hr-border-width: 1px;
-  --ifm-toc-border-color: var(--rule);
-  --ifm-container-width-xl: var(--w-content);
-
-  --ifm-code-font-size: 0.875em;
-  --ifm-code-background: var(--paper-sunken);
-  --ifm-code-border-radius: var(--r-xs);
-  --ifm-code-padding-horizontal: 0.35em;
-  --ifm-code-padding-vertical: 0.15em;
-  --ifm-pre-background: var(--paper-sunken);
-
-  --ifm-blockquote-color: var(--ink-2);
-  --ifm-blockquote-border-color: var(--rule-strong);
-  --ifm-table-border-color: var(--rule);
-  --ifm-table-stripe-background: transparent;
-  --ifm-table-head-background: transparent;
-
-  --ifm-menu-color: var(--ink-2);
-  --ifm-menu-color-active: var(--accent);
-  --ifm-menu-color-background-active: var(--accent-wash);
-  --ifm-menu-color-background-hover: var(--accent-wash);
-  --ifm-breadcrumb-color-active: var(--ink);
-  --ifm-breadcrumb-item-background-active: transparent;
-  --ifm-breadcrumb-padding-horizontal: 0;
-  --ifm-breadcrumb-separator-size-multiplier: 1;
-
-  --ifm-navbar-height: 3.75rem;
-  --ifm-navbar-background-color: var(--nav-bg);
+  --ifm-link-hover-color: var(--accent);
+  --ifm-menu-color: var(--ink);
+  --ifm-toc-link-color: var(--muted);
+  --ifm-hr-background-color: var(--line);
+  --ifm-navbar-height: 0px;
+  --ifm-navbar-padding-vertical: 0;
+  --ifm-navbar-padding-horizontal: 0;
+  --ifm-navbar-background-color: var(--rail);
   --ifm-navbar-shadow: none;
-  --ifm-navbar-link-color: var(--ink-2);
-  --ifm-navbar-link-hover-color: var(--ink);
-  --ifm-navbar-padding-horizontal: var(--gutter);
-
   --ifm-footer-background-color: transparent;
-  --ifm-footer-color: var(--ink-2);
-  --ifm-footer-link-color: var(--ink-2);
-  --ifm-footer-title-color: var(--ink-3);
-  --ifm-footer-padding-vertical: var(--space-3xl);
-
-  --docusaurus-highlighted-code-line-bg: var(--accent-wash);
-  --docsearch-primary-color: var(--accent);
+  --ifm-footer-color: var(--muted);
+  --ifm-global-radius: 0;
+  --scroll-margin: 28px;
 }
 
 html[data-theme='dark'] {
+  --paper: #201f1d;
+  --rail: #262522;
+  --ink: #f5f1e7;
+  --muted: #bab7af;
+  --line: #484640;
+  --accent: #ff917a;
   --ifm-color-primary: var(--accent);
-  --ifm-color-primary-dark: #8f80ff;
-  --ifm-color-primary-darker: #8375ff;
-  --ifm-color-primary-darkest: #6152ff;
-  --ifm-color-primary-light: #bfb6ff;
-  --ifm-color-primary-lighter: #cbc1ff;
-  --ifm-color-primary-lightest: #e8e4ff;
-}
-
-/* ==========================================================================
-   3. Base
-   ========================================================================== */
-
-html {
-  -webkit-text-size-adjust: 100%;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+  --ifm-background-color: var(--paper);
+  --ifm-background-surface-color: var(--paper);
+  --ifm-font-color-base: var(--ink);
+  --ifm-toc-link-color: var(--muted);
+  --ifm-navbar-background-color: var(--rail);
+  --ifm-footer-background-color: transparent;
+  --ifm-footer-color: var(--muted);
+  --ifm-link-color: var(--accent);
+  --ifm-link-hover-color: var(--accent);
 }
 
 body {
-  background-color: var(--paper);
   color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
+  background: var(--paper);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-synthesis-weight: none;
-}
-
-/* Headings are the interface voice: sans, tight, never decorated. */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-sans);
-  color: var(--ink);
-  letter-spacing: var(--tr-heading);
-  line-height: var(--lh-snug);
-  text-wrap: balance;
-}
-
-h1 {
-  font-size: var(--fs-h1);
-  letter-spacing: var(--tr-display);
-}
-h2 {
-  font-size: var(--fs-h2);
-}
-h3 {
-  font-size: var(--fs-h3);
-}
-
-a {
-  color: var(--accent);
-  text-decoration: none;
-  transition: color 160ms var(--ease);
-}
-
-a:hover {
-  color: var(--accent-hover);
-}
-
-/* Visible, consistent keyboard focus everywhere. */
-:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: var(--r-xs);
-}
-
-hr {
-  border: 0;
-  border-top: 1px solid var(--rule);
-  margin: var(--space-2xl) 0;
 }
 
 ::selection {
-  background: var(--accent-wash-strong);
+  color: #242016;
+  background: #f9db75;
 }
 
-img {
-  max-width: 100%;
-  height: auto;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
-/* Docusaurus's main wrapper is a flex column whose children get content-sized
-   rather than stretched, so a single code block with a long line can set the
-   width of the entire page and scroll the document sideways on mobile.
-   `min-width: 0` is necessary but not sufficient. The page containers also need
-   an explicit `width: 100%` (see each page's module), which is what lets the
-   <pre> use its own `overflow-x: auto` instead. Deliberately not setting
-   `max-width` here: that would override the per-page measure cap. */
-.main-wrapper > * {
-  min-width: 0;
-}
-
-/* ==========================================================================
-   4. Prose: running text is set in the serif
-   ========================================================================== */
-
-.theme-doc-markdown p,
-.theme-doc-markdown li,
-.markdown > p,
-.markdown > ul li,
-.markdown > ol li,
-.markdown blockquote p {
-  font-family: var(--font-serif);
-  font-size: 1.0625rem;
-  line-height: var(--lh-body);
-  color: var(--ink-2);
-}
-
-.markdown > p,
-.markdown > ul,
-.markdown > ol,
-.markdown > blockquote {
-  max-width: var(--w-prose);
-}
-
-.markdown h1 {
-  --ifm-h1-vertical-rhythm-bottom: 1;
-  font-size: var(--fs-h1);
-}
-
-.markdown h2 {
-  font-size: var(--fs-h2);
-  margin-top: var(--space-2xl);
-  padding-top: var(--space-lg);
-  border-top: 1px solid var(--rule);
-}
-
-.markdown h2:first-of-type {
-  border-top: 0;
-  padding-top: 0;
-}
-
-.markdown h3 {
-  font-size: var(--fs-h3);
-  margin-top: var(--space-xl);
-}
-
-.markdown strong {
+h1, h2, h3, h4 {
   color: var(--ink);
-  font-weight: 600;
+  text-wrap: pretty;
+  letter-spacing: -0.035em;
 }
 
-.markdown blockquote {
-  border-left: 2px solid var(--accent);
-  background: transparent;
-  padding: 0 0 0 var(--space-lg);
-  margin: var(--space-xl) 0;
-  color: var(--ink-2);
+.main-wrapper :is(h1, h2, h3, h4)[id] {
+  scroll-margin-top: var(--scroll-margin);
 }
 
-.markdown code {
-  font-family: var(--font-mono);
-  background: var(--paper-sunken);
-  border: 1px solid var(--rule);
-  color: var(--ink);
+a {
+  text-underline-offset: 0.19em;
 }
 
-.theme-code-block {
-  box-shadow: none !important;
-  border: 1px solid var(--rule);
-  border-radius: var(--r-md);
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.theme-code-block pre,
-div[class^='codeBlockContainer'] {
-  background: var(--paper-sunken) !important;
-  --prism-background-color: var(--paper-sunken) !important;
-}
+/* The sidebar replaces the horizontal site header on larger screens. */
+@media (min-width: 997px) {
+  .navbar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--rail-width);
+    /* Docusaurus uses the navbar height as the vertical offset for the page outline. */
+    height: 0;
+  }
 
-div[class^='codeBlockTitle'] {
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-  letter-spacing: var(--tr-meta);
-  text-transform: uppercase;
-  color: var(--ink-3);
-  border-bottom: 1px solid var(--rule);
-  background: transparent;
-}
+  .navbar > div:first-child {
+    height: 100dvh;
+    flex-shrink: 0;
+    background: var(--rail);
+    border-right: 1px solid var(--line);
+  }
 
-/* Infima makes tables `display: block; overflow: auto` on purpose, so a wide
-   table scrolls inside itself instead of widening the page. Keep that: a
-   3-column table cannot reflow below ~400px. */
-.markdown table {
-  display: block;
-  width: fit-content;
-  max-width: 100%;
-  overflow-x: auto;
-  background: transparent;
-  border-collapse: collapse;
-  font-size: var(--fs-sm);
-}
-
-.markdown table th {
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-  letter-spacing: var(--tr-meta);
-  text-transform: uppercase;
-  color: var(--ink-3);
-  font-weight: 500;
-  text-align: left;
-  border: 0;
-  border-bottom: 1px solid var(--rule-strong);
-}
-
-.markdown table td {
-  border: 0;
-  border-bottom: 1px solid var(--rule);
-  color: var(--ink-2);
-}
-
-/* ==========================================================================
-   5. Chrome: navbar, footer, sidebar, TOC, breadcrumbs, pagination
-   ========================================================================== */
-
-.navbar {
-  background: var(--nav-bg);
-  backdrop-filter: saturate(180%) blur(14px);
-  -webkit-backdrop-filter: saturate(180%) blur(14px);
-  border-bottom: 1px solid var(--rule);
-  box-shadow: none;
-}
-
-.navbar__inner {
-  max-width: var(--w-content);
-  margin: 0 auto;
-}
-
-.navbar__brand {
-  margin-right: var(--space-xl);
-}
-
-.navbar__title {
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: -0.012em;
-  color: var(--ink);
-}
-
-.navbar__logo {
-  height: 1.5rem;
-  width: 1.5rem;
-  margin-right: 0.6rem;
-}
-
-.navbar__logo img {
-  border-radius: 0;
-}
-
-.navbar__link {
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  color: var(--ink-2);
-  padding: 0.35rem 0;
-  margin: 0 0.85rem;
-  border-bottom: 1.5px solid transparent;
-  transition: color 160ms var(--ease), border-color 160ms var(--ease);
-}
-
-.navbar__link:hover {
-  color: var(--ink);
-}
-
-.navbar__link--active {
-  color: var(--ink);
-  border-bottom-color: var(--accent);
-}
-
-.navbar__items--right .navbar__link {
-  margin-right: 0;
-}
-
-/* Keep the colour-mode toggle clear of the last nav item, and quiet in both
-   themes; Infima's default hover fill reads as a bright disc on dark. */
-.navbar__items--right > [class*='colorModeToggle'],
-.navbar__items--right > [class*='navbarSearchContainer'] {
-  margin-left: var(--space-lg);
-}
-
-.navbar [class*='toggleButton'] {
-  background: transparent;
-  color: var(--ink-3);
-  transition: color 160ms var(--ease), background 160ms var(--ease);
-}
-
-.navbar [class*='toggleButton']:hover {
-  background: var(--accent-wash);
-  color: var(--ink);
-}
-
-.navbar-sidebar {
-  background: var(--paper);
-}
-
-.navbar-sidebar__brand {
-  box-shadow: none;
-  border-bottom: 1px solid var(--rule);
-}
-
-.footer {
-  background: transparent;
-  border-top: 1px solid var(--rule);
-  color: var(--ink-2);
-}
-
-.footer .container {
-  max-width: var(--w-content);
-}
-
-.footer__title {
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-  font-weight: 500;
-  letter-spacing: var(--tr-meta);
-  text-transform: uppercase;
-  color: var(--ink-3);
-  margin-bottom: var(--space-md);
-}
-
-.footer__link-item {
-  font-size: var(--fs-sm);
-  color: var(--ink-2);
-  display: inline-block;
-  padding: 0.15rem 0;
-}
-
-.footer__link-item:hover {
-  color: var(--accent);
-}
-
-.footer__copyright {
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-  letter-spacing: var(--tr-meta);
-  color: var(--ink-3);
-  border-top: 1px solid var(--rule);
-  margin-top: var(--space-2xl);
-  padding-top: var(--space-lg);
-}
-
-.footer .iconExternalLink_nPIU,
-.footer svg[aria-label='(opens in new tab)'] {
-  opacity: 0.45;
-}
-
-/* sidebar */
-.theme-doc-sidebar-container {
-  border-right: 1px solid var(--rule) !important;
-}
-
-.menu {
-  padding: var(--space-lg) var(--space-md) !important;
-}
-
-.menu__link {
-  font-size: var(--fs-sm);
-  font-weight: 450;
-  color: var(--ink-2);
-  border-radius: var(--r-sm);
-  line-height: 1.45;
-}
-
-.menu__link:hover {
-  color: var(--ink);
-}
-
-.menu__link--active {
-  font-weight: 550;
-}
-
-.menu__list-item-collapsible > .menu__link {
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-  letter-spacing: var(--tr-meta);
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-/* table of contents */
-.table-of-contents {
-  border-left: 1px solid var(--rule);
-  font-size: var(--fs-sm);
-}
-
-.table-of-contents__link {
-  color: var(--ink-3);
-}
-
-.table-of-contents__link:hover,
-.table-of-contents__link--active {
-  color: var(--accent);
-}
-
-/* breadcrumbs */
-.breadcrumbs {
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-  letter-spacing: var(--tr-meta);
-  text-transform: uppercase;
-  margin-bottom: var(--space-lg);
-}
-
-.breadcrumbs__link {
-  background: transparent !important;
-  color: var(--ink-3);
-  padding: 0;
-}
-
-.breadcrumbs__item--active .breadcrumbs__link {
-  color: var(--ink-2);
-}
-
-.breadcrumbs__item:not(:last-child)::after {
-  opacity: 0.4;
-  margin: 0 0.55rem;
-}
-
-/* prev / next */
-.pagination-nav__link {
-  border: 1px solid var(--rule);
-  border-radius: var(--r-md);
-  transition: border-color 160ms var(--ease);
-}
-
-.pagination-nav__link:hover {
-  border-color: var(--rule-strong);
-}
-
-.pagination-nav__sublabel {
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-  letter-spacing: var(--tr-meta);
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-.pagination-nav__label {
-  font-size: var(--fs-sm);
-  font-weight: 550;
-  letter-spacing: var(--tr-heading);
-  color: var(--ink);
-}
-
-/* ==========================================================================
-   6. Buttons
-   ========================================================================== */
-
-.button {
-  font-family: var(--font-sans);
-  font-size: var(--fs-sm);
-  font-weight: 550;
-  letter-spacing: -0.008em;
-  border-radius: var(--r-pill);
-  padding: 0.65rem 1.4rem;
-  border: 1px solid transparent;
-  transition: background 160ms var(--ease), border-color 160ms var(--ease),
-    color 160ms var(--ease);
-}
-
-.button--primary,
-.button--primary:visited {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
-}
-
-.button--primary:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-
-html[data-theme='dark'] .button--primary:hover {
-  color: var(--paper);
-}
-
-.button--secondary,
-.button--outline {
-  background: transparent;
-  border-color: var(--rule-strong);
-  color: var(--ink);
-}
-
-.button--secondary:hover,
-.button--outline:hover {
-  background: var(--accent-wash);
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.button--lg {
-  font-size: 1rem;
-  padding: 0.8rem 1.7rem;
-}
-
-/* ==========================================================================
-   7. Shared page furniture (used by MDX pages)
-   ========================================================================== */
-
-.page-shell {
-  max-width: var(--w-narrow);
-  margin: 0 auto;
-  padding: calc(var(--section-y) * 0.8) var(--gutter) var(--section-y);
-}
-
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-  font-weight: 500;
-  letter-spacing: var(--tr-meta);
-  text-transform: uppercase;
-  color: var(--ink-3);
-  margin: 0 0 var(--space-md);
-}
-
-.lead {
-  font-family: var(--font-serif);
-  font-size: var(--fs-lead);
-  line-height: 1.5;
-  color: var(--ink-2);
-  max-width: 34ch;
-}
-
-/* credential card, used on /about */
-.badge-card {
-  display: grid;
-  grid-template-columns: 96px 1fr;
-  gap: var(--space-lg);
-  align-items: start;
-  padding: var(--space-lg);
-  margin: var(--space-xl) 0;
-  max-width: var(--w-prose);
-  background: var(--paper-raised);
-  border: 1px solid var(--rule);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-sm);
-}
-
-.badge-card__img {
-  width: 96px;
-  height: 96px;
-  border-radius: var(--r-sm);
-}
-
-.badge-card__content h3 {
-  margin: 0 0 var(--space-2xs);
-  font-size: 1.0625rem;
-}
-
-.badge-card__content p {
-  font-family: var(--font-serif);
-  margin: var(--space-2xs) 0;
-  color: var(--ink-2);
-  font-size: var(--fs-sm);
-}
-
-.badge-card__meta {
-  font-family: var(--font-mono) !important;
-  font-size: var(--fs-meta) !important;
-  letter-spacing: var(--tr-meta);
-  text-transform: uppercase;
-  color: var(--ink-3) !important;
-}
-
-.badge-card__link {
-  display: inline-block;
-  margin-top: var(--space-sm);
-  font-size: var(--fs-sm);
-  font-weight: 550;
-}
-
-@media (max-width: 600px) {
-  .badge-card {
-    grid-template-columns: 1fr;
+  .main-wrapper, .theme-layout-footer {
+    margin-left: var(--rail-width);
   }
 }
 
-/* ==========================================================================
-   8. Docs layout polish
-   ========================================================================== */
-
-.theme-doc-markdown {
-  padding-top: var(--space-md);
+.theme-layout-footer {
+  padding: 48px 0 36px;
+  font: 400 0.85rem/1.5 var(--font-sans);
 }
 
-article header h1 {
-  font-size: var(--fs-h1);
-  letter-spacing: var(--tr-display);
-  color: var(--ink);
-  margin-bottom: var(--space-lg);
+.theme-layout-footer .container {
+  width: var(--page-width);
+  padding: 0;
 }
 
-.docItemCol_VOVn,
-.theme-doc-markdown > .markdown {
-  padding-bottom: var(--space-2xl);
+.navbar-sidebar__brand .navbar__brand {
+  margin-right: auto;
+}
+
+.theme-layout-footer .footer__bottom {
+  text-align: left;
+}
+
+.main-wrapper > .container {
+  width: var(--page-width);
+  max-width: none;
+  padding-inline: 0;
+  margin: var(--page-top) auto 0;
+}
+
+.main-wrapper > .container.margin-vert--lg {
+  padding-top: max(0px, var(--page-top) - 2rem);
+}
+
+.main-wrapper > .container > .row {
+  justify-content: flex-start;
+}
+
+@media (min-width: 997px) {
+  .main-wrapper > .container > .row > :is(.col--8, .col--9) {
+    --ifm-col-width: 75%;
+    margin-left: 0;
+  }
+
+  .main-wrapper > .container > .row > .col--2 {
+    --ifm-col-width: 25%;
+  }
+}
+
+.main-wrapper article {
+  min-width: 0;
+  font-size: 1.125rem;
+  line-height: 1.68;
+}
+
+.main-wrapper article :is(h1, header h1),
+.main-wrapper .markdown h1:first-child {
+  font-size: clamp(2.4rem, 3.65vw, 3.5rem);
+  font-weight: 570;
+  line-height: 1.07;
+  letter-spacing: -0.045em;
+  margin: 0 0 1.75rem;
+  text-wrap: balance;
+}
+
+.main-wrapper article h2,
+.main-wrapper .markdown h2 {
+  font-size: clamp(1.6rem, 2.2vw, 2rem);
+  margin: 1.55em 0 0.6em;
+}
+
+.main-wrapper article h3 {
+  font-size: 1.4rem;
+}
+
+.main-wrapper article :is(p, ol, ul) {
+  max-width: 66ch;
+  text-wrap: pretty;
+}
+
+.main-wrapper article :is(p, li) > a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.main-wrapper article :is(p, li) > a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.theme-doc-breadcrumbs,
+.theme-doc-toc-mobile,
+.table-of-contents,
+.pagination-nav,
+.theme-doc-footer,
+.theme-blog-footer,
+.avatar,
+.theme-layout-navbar {
+  font-family: var(--font-sans);
+}
+
+.table-of-contents {
+  margin-top: 20px;
+  border-color: var(--line);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.table-of-contents li {
+  margin-block: 0.9rem;
+}
+
+.table-of-contents__link--active {
+  font-weight: 650;
+}
+
+.pagination-nav__link {
+  border: none;
+  border-top: 1px solid var(--line);
+  padding: 1.25rem 0;
+}
+
+.pagination-nav__link:hover {
+  border-color: var(--accent);
+}
+
+.pagination-nav__label {
+  font-size: 1.05rem;
+  font-weight: 550;
+}
+
+.blog-wrapper article header > div {
+  color: var(--muted);
+  font: 400 0.9375rem/1.5 var(--font-sans);
+}
+
+.blog-wrapper .avatar__name {
+  font: 600 1rem/1.5 var(--font-sans);
+}
+
+.blog-wrapper .avatar__subtitle {
+  margin-bottom: 6px;
+  font-size: 0.875rem;
+}
+
+.markdown code {
+  overflow-wrap: anywhere;
+}
+
+.badge-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.75rem;
+  border-block: 1px solid var(--line);
+  padding: 1.75rem 0;
+}
+
+.badge-card__img {
+  width: 7rem;
+  aspect-ratio: 1;
+  height: auto;
+  flex-shrink: 0;
+  background: white;
+}
+
+.badge-card__content :is(h3, p) {
+  margin: 0 0 0.7rem;
+}
+
+.badge-card__meta,
+.badge-card__link {
+  font: 500 0.925rem/1.5 var(--font-sans);
+}
+
+/* Scope reading mode to case studies so other routes always keep navigation. */
+.docs-doc-page body.focus-mode-active :is(.navbar, .theme-layout-footer, .theme-doc-breadcrumbs, .theme-doc-toc-mobile, .document .col--3) {
+  display: none;
+}
+
+.docs-doc-page body.focus-mode-active .main-wrapper {
+  margin-left: 0;
+}
+
+.docs-doc-page body.focus-mode-active .document .col:first-child {
+  max-width: min(100%, 720px) !important;
+  margin-inline: auto;
+}
+
+@media (max-width: 996px) {
+  :root {
+    --ifm-navbar-height: 72px;
+    --page-width: min(88%, 760px);
+    --page-top: 30px;
+    --scroll-margin: 90px;
+  }
+
+  .navbar {
+    border-bottom: 1px solid var(--line);
+    background-color: var(--paper);
+  }
+
+  .navbar__toggle {
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+  }
+
+  .navbar-sidebar__brand {
+    padding-inline: 1.5rem;
+  }
+
+  .navbar-sidebar__brand .navbar__title {
+    font: 600 1.5rem/1.2 var(--font-serif);
+  }
+
+  .theme-layout-footer {
+    padding-block: 36px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --ifm-navbar-height: 64px;
+    --page-width: calc(100% - 40px);
+    --page-top: 22px;
+  }
+
+  .main-wrapper article {
+    font-size: 1.0625rem;
+  }
+
+  .badge-card {
+    flex-direction: column;
+  }
+
+  .pagination-nav__label {
+    font-size: 0.94rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
 }

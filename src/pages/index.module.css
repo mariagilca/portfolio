@@ -1,401 +1,144 @@
-/* Homepage. Layout idiom: metadata lives in the left margin, like the
-   grammatical apparatus of a dictionary entry, and prose sits in the measure. */
-
-.shell {
-  max-width: var(--w-content);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
+.page {
+  width: var(--page-width);
+  margin: var(--page-top) auto 0;
 }
 
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-  font-weight: 500;
-  letter-spacing: var(--tr-meta);
-  text-transform: uppercase;
-  color: var(--ink-3);
-  margin: 0 0 var(--space-lg);
+.intro {
+  margin: clamp(20px, 2.4vw, 40px) 0 clamp(42px, 4vw, 65px);
 }
 
-.eyebrow span {
-  margin: 0 0.4em;
-  opacity: 0.5;
+.intro h1 {
+  margin: 0 0 16px;
+  font-size: clamp(3.25rem, 5.2vw, 5rem);
+  line-height: 1.03;
+  letter-spacing: -0.052em;
+  font-weight: 570;
 }
 
-/* --- hero ---------------------------------------------------------------- */
-
-.hero {
-  width: 100%;
-  position: relative;
-  padding: clamp(2.5rem, 6vw, 4.5rem) 0 var(--section-y);
-  overflow: hidden;
+.intro p {
+  max-width: 35em;
+  margin: 0;
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  line-height: 1.5;
+  letter-spacing: -0.013em;
+  text-wrap: balance;
 }
 
-/* The one piece of atmosphere on the site: the ghost of the old nebula,
-   turned down until it reads as paper rather than decoration. The gradient
-   centre has to sit inside the hero box, or it renders off-screen entirely. */
-.heroWash {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: min(760px, 90vh);
-  background: radial-gradient(
-    54% 62% at 74% 24%,
-    var(--accent-wash-strong) 0%,
-    var(--accent-wash) 46%,
-    transparent 75%
-  );
-  pointer-events: none;
-  z-index: 0;
-}
-
-.hero .shell {
-  position: relative;
-  z-index: 1;
-}
-
-.display {
+.heading {
   display: flex;
-  flex-direction: column;
-  gap: 0.18em;
-  margin: 0;
-  font-weight: 600;
-}
-
-.displayName {
-  font-size: var(--fs-display);
-  line-height: var(--lh-tight);
-  letter-spacing: var(--tr-display);
-  color: var(--ink);
-}
-
-.displayRole {
-  font-size: clamp(1.7rem, 3.9vw, 3rem);
-  line-height: 1.12;
-  letter-spacing: var(--tr-display);
-  color: var(--ink-3);
-  font-weight: 600;
-  max-width: 24ch;
-}
-
-.thesis {
-  font-family: var(--font-serif);
-  font-size: var(--fs-lead);
-  line-height: 1.52;
-  color: var(--ink-2);
-  max-width: 42ch;
-  margin: var(--space-lg) 0 0;
-}
-
-.heroActions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-lg) var(--space-xl);
-  flex-wrap: wrap;
-  margin-top: var(--space-xl);
-}
-
-.textAction {
-  font-family: var(--font-sans);
-  font-size: var(--fs-sm);
-  font-weight: 550;
-  color: var(--ink);
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.45em;
-}
-
-.textAction:hover {
-  color: var(--accent);
-}
-
-.textAction span {
-  transition: translate 180ms var(--ease);
-}
-
-.textAction:hover span {
-  translate: 3px 0;
-}
-
-.credentials {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm) var(--space-lg);
-  list-style: none;
-  margin: var(--space-2xl) 0 0;
-  padding: var(--space-lg) 0 0;
-  border-top: 1px solid var(--rule);
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-  letter-spacing: var(--tr-meta);
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-/* Interpuncts only while the list is on one line; a wrapped separator lands at
-   the start of a line and reads as a bullet. */
-@media (min-width: 560px) {
-  .credentials li + li::before {
-    content: '·';
-    margin-right: var(--space-lg);
-    opacity: 0.5;
-  }
-}
-
-/* --- sections ------------------------------------------------------------ */
-
-.section {
-  width: 100%;
-  padding: var(--section-y) 0;
-  border-top: 1px solid var(--rule);
-}
-
-.sectionAlt {
-  background: var(--paper-sunken);
-}
-
-.sectionHead {
-  margin-bottom: var(--space-2xl);
-}
-
-.sectionHead h2 {
-  margin: 0;
-  font-size: var(--fs-h2);
-  letter-spacing: var(--tr-display);
-}
-
-.sectionNote {
-  font-family: var(--font-serif);
-  font-size: 1.0625rem;
-  color: var(--ink-3);
-  margin: var(--space-sm) 0 0;
-  max-width: 52ch;
-}
-
-/* --- selected work ------------------------------------------------------- */
-
-.workList,
-.writingList {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--rule);
-}
-
-.workRow {
-  position: relative;
-  display: grid;
-  grid-template-columns: 13rem 1fr;
-  gap: var(--space-lg) var(--space-2xl);
-  padding: var(--space-xl) var(--space-2xl) var(--space-xl) var(--space-md);
-  border-bottom: 1px solid var(--rule);
-  color: inherit;
-  transition: background 200ms var(--ease);
-}
-
-.workRow:hover {
-  background: var(--accent-wash);
-  color: inherit;
-}
-
-.workMeta {
-  grid-column: 1;
-  grid-row: 1 / span 2;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2xs);
-  margin: 0.35rem 0 0;
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-  letter-spacing: var(--tr-meta);
-  text-transform: uppercase;
-  line-height: 1.6;
-  color: var(--ink-2);
-}
-
-.workArtefacts {
-  color: var(--ink-3);
-  opacity: 0.8;
-}
-
-.workTitle {
-  grid-column: 2;
-  margin: 0;
-  font-size: var(--fs-h3);
-  font-weight: 600;
-  letter-spacing: var(--tr-heading);
-  color: var(--ink);
-  max-width: 34ch;
-}
-
-.workSummary {
-  grid-column: 2;
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  color: var(--ink-2);
-  max-width: 62ch;
-}
-
-.workArrow {
-  position: absolute;
-  top: var(--space-xl);
-  right: var(--space-md);
-  font-size: 1.1rem;
-  color: var(--ink-3);
-  transition: translate 200ms var(--ease), color 200ms var(--ease);
-}
-
-.workRow:hover .workArrow,
-.writingRow:hover .workArrow {
-  translate: 4px 0;
-  color: var(--accent);
-}
-
-/* --- what I build -------------------------------------------------------- */
-
-.practice {
-  margin: 0 0 var(--space-2xl);
-  border-top: 1px solid var(--rule);
-}
-
-.practiceRow {
-  display: grid;
-  grid-template-columns: 13rem 1fr;
-  gap: var(--space-xs) var(--space-2xl);
-  padding: var(--space-lg) var(--space-md);
-  border-bottom: 1px solid var(--rule);
-}
-
-.practiceRow dt {
-  grid-column: 1;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2xs);
-}
-
-.practiceLabel {
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-  letter-spacing: var(--tr-meta);
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-.practiceTerm {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  letter-spacing: var(--tr-heading);
-  color: var(--ink);
-}
-
-.practiceRow dd {
-  grid-column: 2;
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  color: var(--ink-2);
-  max-width: 62ch;
-}
-
-/* --- writing ------------------------------------------------------------- */
-
-.writingRow {
-  position: relative;
-  display: grid;
-  grid-template-columns: 13rem 1fr;
-  gap: var(--space-2xs) var(--space-2xl);
   align-items: baseline;
-  padding: var(--space-lg) var(--space-2xl) var(--space-lg) var(--space-md);
-  border-bottom: 1px solid var(--rule);
-  color: inherit;
-  transition: background 200ms var(--ease);
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--ink);
 }
 
-.writingRow:hover {
-  background: var(--accent-wash);
-  color: inherit;
+.heading h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 2.4vw, 2.125rem);
 }
 
-.writingDate {
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-  letter-spacing: var(--tr-meta);
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-.writingTitle {
-  font-size: 1.0625rem;
-  font-weight: 550;
-  letter-spacing: var(--tr-heading);
+.heading a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   color: var(--ink);
-  max-width: 46ch;
+  font: 500 0.9rem/1.4 var(--font-sans);
 }
 
-.writingRow .workArrow {
-  top: var(--space-lg);
+.heading a:hover {
+  color: var(--accent);
 }
 
-/* --- contact ------------------------------------------------------------- */
-
-.contact {
-  padding-bottom: calc(var(--section-y) * 1.15);
-}
-
-.contactHeading {
-  font-family: var(--font-serif);
-  font-size: var(--fs-lead);
-  font-weight: 400;
-  line-height: 1.45;
-  letter-spacing: 0;
-  color: var(--ink);
-  max-width: 32ch;
+.projects {
+  list-style: none;
+  padding: 0;
   margin: 0;
 }
 
-/* --- narrow ------------------------------------------------------------- */
-
-@media (max-width: 860px) {
-  .workRow,
-  .practiceRow,
-  .writingRow {
-    grid-template-columns: 1fr;
-    gap: var(--space-sm);
-    padding-right: var(--space-xl);
-  }
-
-  .workMeta {
-    grid-column: 1;
-    grid-row: auto;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: var(--space-xs) var(--space-md);
-    margin-top: 0;
-  }
-
-  .workTitle,
-  .workSummary,
-  .practiceRow dt,
-  .practiceRow dd {
-    grid-column: 1;
-  }
-
-  .displayRole {
-    max-width: none;
-  }
+.projects li {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
 }
 
-@media (max-width: 480px) {
-  .heroActions {
-    align-items: stretch;
-    flex-direction: column;
-    gap: var(--space-md);
+.project {
+  display: flex;
+  align-items: center;
+  gap: 1.375rem;
+  padding: 23px 0;
+  color: var(--ink);
+  font-size: 3rem;
+}
+
+.project h3 {
+  margin: 0 0 5px;
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 570;
+  letter-spacing: -0.02em;
+}
+
+.project p {
+  color: var(--muted);
+  font: 400 0.96875rem/1.5 var(--font-sans);
+  margin: 0;
+}
+
+.project svg {
+  flex-shrink: 0;
+  margin-left: auto;
+  transition: transform 160ms ease;
+}
+
+.project:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.project:hover svg {
+  transform: translateX(4px);
+}
+
+@media (max-width: 600px) {
+  .intro {
+    margin: 14px 0 36px;
   }
 
-  .heroActions :global(.button) {
-    text-align: center;
+  .intro h1 {
+    font-size: 3rem;
+    margin-bottom: 12px;
+  }
+
+  .intro p {
+    text-wrap: pretty;
+    font-size: 1.18rem;
+  }
+
+  .heading {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .heading h2 {
+    font-size: 1.55rem;
+  }
+
+  .heading a {
+    font-size: 0.8rem;
+    gap: 4px;
+  }
+
+  .project {
+    font-size: 2.125rem;
+    padding: 20px 0;
+    align-items: flex-start;
+    gap: 13px;
+  }
+
+  .project svg {
+    width: 18px;
+  }
+
+  .project p {
+    font-size: 0.9rem;
   }
 }

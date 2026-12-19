@@ -1,0 +1,78 @@
+.figure {
+  margin: 0;
+}
+
+.window {
+  position: relative;
+  overflow: hidden;
+}
+
+.window img, .window canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+
+.window canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.window canvas[hidden] {
+  display: none;
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 6px;
+  color: var(--muted);
+  font: 400 0.8rem/1.4 var(--font-sans);
+}
+
+.caption button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 0 6px 10px;
+  border: none;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.caption button:hover {
+  color: var(--accent);
+}
+
+.caption button:disabled {
+  visibility: hidden;
+}
+
+.initial {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 1em;
+  height: 1em;
+  background-size: 2100% 500%;
+}
+
+.initial, .window {
+  filter: saturate(1.2) brightness(1.06);
+}
+
+@media (max-width: 600px) {
+  .window img, .window canvas {
+    width: 140%;
+    margin-left: -20%;
+  }
+
+  .caption button {
+    min-height: 42px;
+  }
+}

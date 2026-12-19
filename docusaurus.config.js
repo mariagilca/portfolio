@@ -27,7 +27,7 @@ const config = {
   // a title with the site name repeated twice.
   title: 'Maria Gilca',
   tagline: 'Technical writer and information architect',
-  favicon: 'img/favicon.ico',
+  favicon: 'img/favicon.png',
 
   future: {
     v4: {
@@ -71,10 +71,6 @@ const config = {
     {
       tagName: 'link',
       attributes: {rel: 'apple-touch-icon', href: `${BASE_URL}img/apple-touch-icon.png`},
-    },
-    {
-      tagName: 'link',
-      attributes: {rel: 'icon', type: 'image/svg+xml', href: `${BASE_URL}img/favicon.svg`},
     },
     {
       tagName: 'script',
@@ -155,6 +151,7 @@ const config = {
         },
         blog: {
           routeBasePath: 'blog',
+          blogSidebarCount: 0,
           blogTitle: 'Writing',
           blogDescription:
             'Notes on terminology, information architecture and treating documentation as software, by Maria Gilca.',
@@ -246,72 +243,22 @@ const config = {
 
       colorMode: {
         defaultMode: 'light',
-        disableSwitch: false,
-        respectPrefersColorScheme: true,
+        respectPrefersColorScheme: false,
       },
-
       navbar: {
         title: 'Maria Gilca',
-        logo: {
-          alt: '',
-          src: 'img/logo.svg',
-          srcDark: 'img/logo-dark.svg',
-          width: 24,
-          height: 24,
-        },
         items: [
-          {to: '/work', label: 'Work', position: 'left'},
-          {to: '/practice', label: 'Practice', position: 'left'},
-          {to: '/blog', label: 'Writing', position: 'left'},
-          {to: '/about', label: 'About', position: 'left'},
-          {to: '/contact', label: 'Contact', position: 'right'},
+          {label: 'Home', to: '/'},
+          {label: 'Work', to: '/work'},
+          {label: 'Practice', to: '/practice'},
+          {label: 'Writing', to: '/blog'},
+          {label: 'About', to: '/about'},
+          {label: 'Contact', to: '/contact'},
         ],
       },
-
       footer: {
-        style: 'light',
-        links: [
-          {
-            title: 'Work',
-            items: [
-              {label: 'Selected work', to: '/work'},
-              {
-                label: 'Information architecture',
-                to: '/work/information-architecture-data-platform',
-              },
-              {
-                label: 'Process documentation',
-                to: '/work/process-documentation-decision-trees',
-              },
-              {
-                label: 'Consistency at scale',
-                to: '/work/terminology-consistency-at-scale',
-              },
-            ],
-          },
-          {
-            title: 'Practice',
-            items: [
-              {label: 'AI in a docs pipeline', to: '/practice'},
-              {label: 'Writing', to: '/blog'},
-              {label: 'About', to: '/about'},
-            ],
-          },
-          {
-            title: 'Elsewhere',
-            items: [
-              {label: 'Email', href: 'mailto:mariag@voix.com'},
-              {
-                label: 'LinkedIn',
-                href: 'https://www.linkedin.com/in/maria-gilca/',
-              },
-              {label: 'GitHub', href: 'https://github.com/mariagilca'},
-            ],
-          },
-        ],
-        copyright: `© ${new Date().getFullYear()} Maria Gilca · Technical writer and information architect`,
+        copyright: `© ${new Date().getFullYear()} Maria Gilca`,
       },
-
       prism: {
         theme: prismThemes.github,
         darkTheme: prismThemes.oneDark,

@@ -1,0 +1,16 @@
+.focusModeToggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 0;
+  border: none;
+  margin: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  font: 500 0.875rem/1.25 var(--font-sans);
+}
+
+.focusModeToggle:hover {
+  color: var(--accent);
+}

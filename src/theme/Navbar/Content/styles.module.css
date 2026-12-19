@@ -1,0 +1,173 @@
+.inner {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--page-top) 18% 32px 22%;
+  overflow-y: auto;
+  font-family: var(--font-sans);
+}
+
+.logo {
+  display: inline-flex;
+  font-size: 2.45rem;
+}
+
+.desktop {
+  width: 100%;
+  margin: 56px 0 42px;
+}
+
+.navigation {
+  font: 475 1.0625rem/1.35 var(--font-sans);
+}
+
+.links, .samples {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.links li {
+  margin: 0;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.item a {
+  display: flex;
+  position: relative;
+  align-items: center;
+  padding-block: 11px;
+  flex: 1;
+  color: var(--ink);
+}
+
+.item a svg {
+  color: var(--accent);
+  position: absolute;
+  left: -21px;
+  visibility: hidden;
+}
+
+.item a.active {
+  font-weight: 720;
+}
+
+.item .active svg {
+  visibility: visible;
+}
+
+.expand, .theme {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: none;
+  padding: 0;
+  color: var(--ink);
+  border: none;
+  cursor: pointer;
+}
+
+.expand {
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-right: -12px;
+}
+
+.expand svg {
+  transition: transform 160ms ease;
+}
+
+.expand[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.samples {
+  margin: 0 -12px 8px 0;
+  border-left: 1px solid var(--line);
+  padding-left: 14px;
+}
+
+.samples a {
+  display: block;
+  padding: 8px 0;
+  font-size: 0.875rem;
+  font-weight: 420;
+  color: var(--muted);
+}
+
+.samples .current {
+  color: var(--ink);
+  font-weight: 660;
+}
+
+.external {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin-top: 24px;
+  font-size: 0.975rem;
+}
+
+.external a {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  padding-block: 9px;
+}
+
+.navigation a:hover, .expand:hover, .theme:hover {
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.theme {
+  margin-top: auto;
+  flex-shrink: 0;
+  height: 44px;
+  color: var(--muted);
+  font: 475 0.9rem/1.3 var(--font-sans);
+}
+
+@media (max-width: 996px) {
+  .inner {
+    flex-direction: row;
+    align-items: center;
+    width: var(--page-width);
+    margin-inline: auto;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .logo {
+    font-size: 1.85rem;
+    margin-right: auto;
+  }
+
+  .theme {
+    justify-content: center;
+    margin: 0 10px 0 0;
+    color: var(--ink);
+    width: 44px;
+  }
+
+  .desktop, .theme span {
+    display: none;
+  }
+
+  .navigation {
+    padding: 20px 24px 24px 36px;
+  }
+
+  .external a {
+    padding: 12px 0;
+  }
+}

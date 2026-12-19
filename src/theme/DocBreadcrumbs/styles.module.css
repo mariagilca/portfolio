@@ -1,0 +1,21 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.row a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 0;
+  font: 500 0.875rem/1.25 var(--font-sans);
+  color: var(--muted);
+}
+
+.row a:hover {
+  color: var(--accent);
+}
